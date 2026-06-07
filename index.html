@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:30px;
+}
+
+h1{
+font-size:45px;
+margin-top:20px;
+text-shadow:0 0 20px white;
+}
+
+h2{
+margin-top:10px;
+color:#ffcce6;
+}
+
+.album{
+width:300px;
+height:300px;
+object-fit:cover;
+border-radius:25px;
+margin-top:25px;
+box-shadow:0 0 30px rgba(255,255,255,.4);
+}
+
+.quote{
+margin-top:20px;
+font-size:18px;
+line-height:1.8;
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+}
+
+.surat{
+display:none;
+background:white;
+color:black;
+padding:25px;
+border-radius:20px;
+margin-top:25px;
+text-align:left;
+line-height:1.8;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+animation:muncul 1s;
+}
+
+@keyframes muncul{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.bintang{
+position:fixed;
+color:white;
+pointer-events:none;
+animation:kelapkelip 2s infinite;
+}
+
+@keyframes kelapkelip{
+50%{
+opacity:.2;
+}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>🎂   Selamat Ulang Tahun Ma bro next time🎂</h1>
+
+<h2>Ahmad Syauqi ❤️</h2>
+
+<img
+id="album"
+class="album"
+src="foto1.jpg">
+
+<p class="quote">
+"Semoga kebahagiaan selalu menemanimu,
+hari ini dan seterusnya."
+</p>
+
+<button onclick="bukaSurat()">
+💌 Buka Surat
+</button>
+
+<div class="surat" id="surat">
+
+<h2>💖 Untukmu 💖</h2>
+
+<br>
+
+<p>
+Selamat ulang tahun king next time.
+
+Gacor cik +1 tahun king, lanjutkan permusikannya sampai jadi bintang.
+kurangi next timenya king wkwkwk
+ 
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const foto = [
+"foto1.jpg",
+"foto2.jpg",
+"foto3.jpg",
+"foto4.jpg"
+];
+
+let index = 0;
+
+setInterval(function(){
+
+index++;
+
+if(index >= foto.length){
+index = 0;
+}
+
+document.getElementById("album").src = foto[index];
+
+},3000);
+
+function bukaSurat(){
+
+document.getElementById("surat").style.display="block";
+
+document.getElementById("musik").play();
+
+}
+
+for(let i=0;i<60;i++){
+
+let bintang=document.createElement("div");
+
+bintang.classList.add("bintang");
+
+bintang.innerHTML="✦";
+
+bintang.style.left=Math.random()*100+"vw";
+
+bintang.style.top=Math.random()*100+"vh";
+
+bintang.style.fontSize=(10+Math.random()*20)+"px";
+
+document.body.appendChild(bintang);
+
+}
+
+</script>
+
+</body>
+</html>
